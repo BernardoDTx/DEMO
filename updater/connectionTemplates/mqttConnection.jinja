@@ -1,0 +1,100 @@
+{
+  "name": "MQTT 5 with JS mapping",
+  "connectionType": "mqtt-5",
+  "connectionStatus": "open",
+  "uri": "{{ uri }}",
+  "ca": "{{ ca }}",
+  "sources": [
+    {
+      "addresses": [
+        "$share/{{ sharedGroup }}/spBv1.0/#"
+      ],
+      "consumerCount": {{ consumerCount }},
+      "qos": 0,
+      "authorizationContext": [
+        "keycloak:superadmin"
+      ],
+      "headerMapping": {},
+      "payloadMapping": [
+        "devices"
+      ],
+      "replyTarget": {
+        "enabled": false
+      }
+    },
+    {
+      "addresses": [
+        "node-configuration/#"
+      ],
+      "consumerCount": 1,
+      "qos": 0,
+      "authorizationContext": [
+        "keycloak:superadmin"
+      ],
+      "headerMapping": {},
+      "payloadMapping": [
+        "nodeConfiguration"
+      ],
+      "replyTarget": {
+        "enabled": false
+      }
+    }
+  ],
+  "targets": [
+    {
+      "address": "{{ '{{ thing:id }}' }}",
+      "topics": [
+        "_/_/things/live/messages?extraFields=attributes,features,thingId"
+      ],
+      "qos": 0,
+      "authorizationContext": [
+        "keycloak:superadmin"
+      ],
+      "issuedAcknowledgementLabel": "live-response",
+      "headerMapping": {},
+      "payloadMapping": [
+        "devices"
+      ]
+    },
+    {
+      "address": "node-configuration/{{ '{{ thing:id }}' }}",
+      "topics": [
+        "_/_/things/live/messages?extraFields=attributes,features,thingId"
+      ],
+      "qos": 0,
+      "authorizationContext": [
+        "keycloak:superadmin"
+      ],
+      "issuedAcknowledgementLabel": "live-response",
+      "headerMapping": {},
+      "payloadMapping": [
+        "nodeConfiguration"
+      ]
+    }
+  ],
+  "clientCount": {{ clientCount }},
+  "failoverEnabled": true,
+  "validateCertificates": true,
+  "processorPoolSize": 8,
+  "mappingDefinitions": {
+    "nodeConfiguration": {
+      "mappingEngine": "JavaScript",
+      "options": {
+        "incomingScript": "const DittoMessageMapper = require(\"sparkplug.js\").DittoMessageMapper\n\nfunction mapToDittoProtocolMsg(\n  headers,\n  textPayload,\n  bytePayload,\n  contentType\n) {\n    return DittoMessageMapper.nodeConfigurationToDittoMessage(headers[\"mqtt.topic\"], textPayload)\n}",
+        "outgoingScript": "function mapFromDittoProtocolMsgWrapper(dittoProtocolMsg){return DittoMessageMapper.nodeConfigurationFromDittoProtocolMessage(dittoProtocolMsg);}",
+        "loadBytebufferJS": "false",
+        "loadLongJS": "false"
+      }
+    },
+    "devices": {
+      "mappingEngine": "JavaScript",
+      "options": {
+        "incomingScript": "const DittoMessageMapper = require(\"sparkplug.js\").DittoMessageMapper\n\nfunction mapToDittoProtocolMsg(\n  headers,\n  textPayload,\n  bytePayload,\n  contentType\n) {\n    return DittoMessageMapper.toDittoMessage(headers[\"mqtt.topic\"], new Uint8Array(bytePayload))\n}",
+        "outgoingScript": "function mapFromDittoProtocolMsgWrapper(dittoProtocolMsg){return DittoMessageMapper.fromDittoProtocolMessage(dittoProtocolMsg);}",
+        "loadBytebufferJS": "false",
+        "loadLongJS": "false"
+      }
+    }
+  },
+  "tags": []
+}

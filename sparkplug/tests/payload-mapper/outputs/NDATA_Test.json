@@ -1,0 +1,61 @@
+[
+    {
+      "topic": "MyTenant/MyTenant:AssetgroupTest:node1/things/twin/commands/merge",
+      "headers": {
+        "content-type": "application/merge-patch+json",
+        "If-None-Match": "*"
+      },
+      "path": "/",
+      "value": {
+        "thingId": "MyTenant:MyTenant:AssetgroupTest:node1",
+        "policyId": "devices:global",
+        "attributes": {
+          "properties": {
+            "name": "Node1",
+            "deviceType": "node",
+            "description": "Description",
+            "tags": [],
+            "groups": [],
+            "metricNames": [],
+            "metricsCount": 0
+          },
+          "resource": {
+            "id": "24c8a0a2f8b018f251fb57ce4004567b",
+            "type": "device"
+          },
+          "protocol": {
+            "type": "sparkplug",
+            "deviceType": "node",
+            "group": "MyTenant:AssetgroupTest",
+            "node": "node1"
+          },
+          "referenceKeys": [
+            "node",
+            "parentId"
+          ],
+          "references": {
+            "group": "MyTenant:AssetgroupTest",
+            "parentId": "MyTenant:AssetgroupTest"
+          },
+          "healthStatus": {
+            "healthy": true
+          }
+        }
+      }
+    },
+    {
+      "topic": "MyTenant/MyTenant:AssetgroupTest:node1/things/twin/commands/merge",
+      "headers": {
+        "content-type": "application/merge-patch+json"
+      },
+      "path": "/features/metrics",
+      "value": {
+        "properties": {
+          "connectionStatus": { 
+              "name": "connectionStatus",
+              "value": { "lastMetricAt": { "name": "lastMetricAt", "timestamp": 1694790843000 } } 
+          }
+        }
+      }
+    }
+  ]

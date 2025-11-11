@@ -1,0 +1,209 @@
+[
+    {
+        "topic": "MyTenant/MyTenant:AssetgroupTest:My_Edge_Node/things/twin/commands/merge",
+        "headers": {
+            "content-type": "application/merge-patch+json",
+            "If-None-Match": "*"
+        },
+        "path": "/",
+        "value": {
+            "thingId": "MyTenant:MyTenant:AssetgroupTest:My_Edge_Node",
+            "policyId": "devices:global",
+            "attributes": {
+                "properties": {
+                    "name": "My_Edge_Node",
+                    "deviceType": "node",
+                    "description": "Description",
+                    "tags": [],
+                    "groups": [],
+                    "metricNames": [],
+                    "metricsCount": 0
+                },
+                "resource": {
+                    "id": "dfe062ad3c8da15ee461cf6a54006f4a",
+                    "type": "device"
+                },
+                "protocol": {
+                    "type": "sparkplug",
+                    "deviceType": "node",
+                    "group": "MyTenant:AssetgroupTest",
+                    "node": "My_Edge_Node"
+                },
+                "referenceKeys": [
+                    "node",
+                    "parentId"
+                ],
+                "references": {
+                    "group": "MyTenant:AssetgroupTest",
+                    "parentId": "MyTenant:AssetgroupTest"
+                },
+                "healthStatus": {
+                    "healthy": true
+                }
+            }
+        }
+    },
+    {
+        "topic": "MyTenant/MyTenant:AssetgroupTest:My_Edge_Node/things/twin/commands/modify",
+        "headers": {},
+        "path": "/features/nodeConfiguration",
+        "value": {
+            "properties": {
+                "metrics": [
+                    {
+                        "id": "001",
+                        "name": "Power",
+                        "datatype": "Float",
+                        "metadata": null,
+                        "properties": [
+                            {
+                                "unit_quantity": {
+                                    "type": "String",
+                                    "value": "active power"
+                                }
+                            },
+                            {
+                                "unit_description": {
+                                    "type": "String",
+                                    "value": "kilowatt"
+                                }
+                            },
+                            {
+                                "unit_name": {
+                                    "type": "String",
+                                    "value": "kilowatt"
+                                }
+                            },
+                            {
+                                "unit_symbol": {
+                                    "type": "String",
+                                    "value": "kW"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "002",
+                        "name": "Exported Energy",
+                        "datatype": "Float",
+                        "metadata": null,
+                        "properties": [
+                            {
+                                "unit_quantity": {
+                                    "type": "String",
+                                    "value": "energy"
+                                }
+                            },
+                            {
+                                "unit_description": {
+                                    "type": "String",
+                                    "value": "kilowatt-hour"
+                                }
+                            },
+                            {
+                                "unit_name": {
+                                    "type": "String",
+                                    "value": "kilowatt-hour"
+                                }
+                            },
+                            {
+                                "unit_symbol": {
+                                    "type": "String",
+                                    "value": "kWh"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": "003",
+                        "name": "AC Frequency",
+                        "datatype": "Float",
+                        "metadata": null,
+                        "properties": [
+                            {
+                                "unit_quantity": {
+                                    "type": "String",
+                                    "value": "frequency"
+                                }
+                            },
+                            {
+                                "unit_description": {
+                                    "type": "String",
+                                    "value": "hertz"
+                                }
+                            },
+                            {
+                                "unit_name": {
+                                    "type": "String",
+                                    "value": "hertz"
+                                }
+                            },
+                            {
+                                "unit_symbol": {
+                                    "type": "String",
+                                    "value": "Hz"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "clients": [
+                    {
+                        "type": "modbus",
+                        "connectors": [
+                            {
+                                "type": "TCP",
+                                "host": "192.168.1.2",
+                                "tcp_port": "502",
+                                "devices": [
+                                    {
+                                        "device_id": "device-1",
+                                        "slave_id": 11,
+                                        "polling_frequency": 0.5,
+                                        "mappings": [
+                                            {
+                                                "metric_id": "001",
+                                                "register_address": 40001,
+                                                "register_width": 32,
+                                                "register_type": "float",
+                                                "transform_expression": {
+                                                    "read": "x*1000.0",
+                                                    "write": "y/1000.0"
+                                                },
+                                                "permission": "read-write"
+                                            },
+                                            {
+                                                "metric_id": "002",
+                                                "register_address": 40003,
+                                                "register_width": 32,
+                                                "register_type": "float",
+                                                "transform_expression": {},
+                                                "permission": "read-only"
+                                            },
+                                            {
+                                                "metric_id": "003",
+                                                "register_address": 40005,
+                                                "register_width": 32,
+                                                "register_type": "float",
+                                                "transform_expression": {
+                                                    "read": "x"
+                                                },
+                                                "permission": "read-only"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "commands": {
+                    "update": {
+                        "path": "nodeConfiguration/update",
+                        "name": "Apply updates to Node Configuration"
+                    }
+                }
+            }
+        }
+    }
+]

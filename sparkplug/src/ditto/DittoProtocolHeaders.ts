@@ -1,0 +1,1 @@
+export class DittoProtocolHeaders { [key: string]: string | boolean | number | undefined }

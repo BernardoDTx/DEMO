@@ -1,0 +1,64 @@
+services:
+  sonarqube-analysis-queue:
+    image: sonarqube-queue
+    container_name: sonarqube-queue
+    environment:
+      SONAR_URL: ${SONAR_URL}
+      SONAR_TOKEN: ${SONAR_TOKEN}
+      PROJECT_KEY: ${PROJECT_KEY_RESOURCES_QUEUE}
+    volumes:
+      - test-results:/src/results
+    build:
+      context: ./../../
+      dockerfile: Dockerfile
+      target: sonarqube-analysis-queue
+      args:
+        NUGET_REPOSITORY: ${NUGET_REPOSITORY}
+        NUGET_REPOSITORY_NAME: ${NUGET_REPOSITORY_NAME}
+        NUGET_USERNAME: ${NUGET_USERNAME}
+        NUGET_PASSWORD: ${NUGET_PASSWORD}
+        SKIP_BUILD: "true"
+
+  sonarqube-analysis-ingestor:
+    image: sonarqube-ingestor
+    container_name: sonarqube-ingestor
+    environment:
+      SONAR_URL: ${SONAR_URL}
+      SONAR_TOKEN: ${SONAR_TOKEN}
+      PROJECT_KEY: ${PROJECT_KEY_INGESTOR}
+    volumes:
+      - test-results:/src/results
+    build:
+      context: ./../../
+      dockerfile: Dockerfile
+      target: sonarqube-analysis-ingestor
+      args:
+        NUGET_REPOSITORY: ${NUGET_REPOSITORY}
+        NUGET_REPOSITORY_NAME: ${NUGET_REPOSITORY_NAME}
+        NUGET_USERNAME: ${NUGET_USERNAME}
+        NUGET_PASSWORD: ${NUGET_PASSWORD}
+        SKIP_BUILD: "true"
+
+  sonarqube-analysis-manager:
+    image: sonarqube-manager
+    container_name: sonarqube-manager
+    environment:
+      SONAR_URL: ${SONAR_URL}
+      SONAR_TOKEN: ${SONAR_TOKEN}
+      PROJECT_KEY: ${PROJECT_KEY_MANAGER}
+    volumes:
+      - test-results:/src/results
+    build:
+      context: ./../../
+      dockerfile: Dockerfile
+      target: sonarqube-analysis-manager
+      args:
+        NUGET_REPOSITORY: ${NUGET_REPOSITORY}
+        NUGET_REPOSITORY_NAME: ${NUGET_REPOSITORY_NAME}
+        NUGET_USERNAME: ${NUGET_USERNAME}
+        NUGET_PASSWORD: ${NUGET_PASSWORD}
+        SKIP_BUILD: "true"
+
+volumes:
+  test-results:
+    external: true

@@ -1,0 +1,142 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="SparkplugNode.cs" company="Hämmer Electronics">
+// The project is licensed under the MIT license.
+// </copyright>
+// <summary>
+//   A class that handles a Sparkplug node.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace R2UT.SparkplugNet.VersionB;
+
+using R2UT.SparkplugNet.Core;
+using R2UT.SparkplugNet.Core.Enumerations;
+using R2UT.SparkplugNet.Core.Topics;
+using R2UT.SparkplugNet.VersionB.Data;
+
+/// <inheritdoc cref="SparkplugNodeBase{T}"/>
+/// <summary>
+///   A class that handles a Sparkplug node.
+/// </summary>
+/// <seealso cref="SparkplugNodeBase{T}"/>
+public sealed class SparkplugNode : SparkplugNodeBase<Metric>
+{
+
+    /// <inheritdoc cref="SparkplugNodeBase{T}"/>
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SparkplugNode"/> class.
+    /// </summary>
+    /// <param name="knownMetricsStorage">The metric names.</param>
+    /// <param name="sparkplugSpecificationVersion"></param>
+    /// <seealso cref="SparkplugNodeBase{T}"/>
+    public SparkplugNode(
+        KnownMetricStorage knownMetricsStorage, SparkplugSpecificationVersion sparkplugSpecificationVersion)
+        : base(knownMetricsStorage, sparkplugSpecificationVersion)
+    {
+    }
+
+    /// <inheritdoc cref="SparkplugNodeBase{T}"/>
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SparkplugNode"/> class.
+    /// </summary>
+    /// <param name="sparkplugSpecificationVersion"></param>
+    /// <seealso cref="SparkplugNodeBase{T}"/>
+    public SparkplugNode(SparkplugSpecificationVersion sparkplugSpecificationVersion)
+        : base(new(), sparkplugSpecificationVersion)
+    {
+    }
+
+    /// <summary>
+    /// Publishes version B metrics for a node.
+    /// </summary>
+    /// <param name="metrics">The metrics.</param>
+    /// <exception cref="ArgumentNullException">Thrown if the options are null.</exception>
+    /// <returns>A <see cref="MqttClientPublishResult"/>.</returns>
+    protected override async Task<MqttClientPublishResult> PublishMessage(IEnumerable<Metric> metrics)
+    {
+        if (this.Options is null)
+        {
+            throw new ArgumentNullException(nameof(this.Options), "The options aren't set properly.");
+        }
+
+        if (this.KnownMetrics is null)
+        {
+            throw new ArgumentNullException(nameof(this.KnownMetrics), "The KnownMetrics aren't set properly.");
+        }
+
+        // Get the data message.
+        MqttApplicationMessage dataMessage = this.messageGenerator.GetSparkplugNodeDataMessage(
+            this.NameSpace,
+            this.Options.GroupIdentifier,
+            this.Options.EdgeNodeIdentifier,
+            metrics,
+            this.LastSequenceNumber,
+            this.LastSessionNumber,
+            DateTimeOffset.UtcNow);
+
+        // Increment the sequence number.
+        this.IncrementLastSequenceNumber();
+
+        // Publish the message.
+        return await this.client.PublishAsync(dataMessage);
+    }
+
+    /// <summary>
+    /// Called when a node message was received.
+    /// </summary>
+    /// <param name="topic">The topic.</param>
+    /// <param name="payload">The payload.</param>
+    /// <exception cref="InvalidCastException">Thrown if the metric cast didn't work properly.</exception>
+    protected override async Task OnMessageReceived(SparkplugMessageTopic topic, byte[] payload)
+    {
+        var payloadVersionB = PayloadHelper.Deserialize<VersionBProtoBuf.ProtoBufPayload>(payload);
+
+        if (payloadVersionB is not null)
+        {
+            var convertedPayload = PayloadConverter.ConvertVersionBPayload(payloadVersionB);
+
+            if (convertedPayload is not Payload _)
+            {
+                throw new InvalidCastException("The metric cast didn't work properly.");
+            }
+
+            await this.HandleMessagesForVersionB(topic, convertedPayload);
+        }
+    }
+
+    /// <summary>
+    /// Handles the received messages for payload version B.
+    /// </summary>
+    /// <param name="topic">The topic.</param>
+    /// <param name="payload">The payload.</param>
+    /// <exception cref="InvalidOperationException">Thrown if the topic is invalid.</exception>
+    private async Task HandleMessagesForVersionB(SparkplugMessageTopic topic, Payload payload)
+    {
+        // Filter out session number metric.
+        var sessionNumberMetric = payload.Metrics.FirstOrDefault(m => m.Name == Constants.SessionNumberMetricName);
+        var metricsWithoutSequenceMetric = payload.Metrics.Where(m => m.Name != Constants.SessionNumberMetricName);
+        var filteredMetrics = metricsWithoutSequenceMetric.ToList();
+
+        if (sessionNumberMetric is not null)
+        {
+            filteredMetrics.Add(sessionNumberMetric);
+        }
+
+        // Handle messages.
+        switch (topic.MessageType)
+        {
+            case SparkplugMessageType.DeviceCommand:
+                if (string.IsNullOrWhiteSpace(topic.DeviceIdentifier))
+                {
+                    throw new InvalidOperationException($"Topic {topic} is invalid!");
+                }
+
+                await this.FireDeviceCommandReceived(topic.DeviceIdentifier, filteredMetrics);
+                break;
+
+            case SparkplugMessageType.NodeCommand:
+                await this.FireNodeCommandReceived(filteredMetrics);
+                break;
+        }
+    }
+}

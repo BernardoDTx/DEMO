@@ -1,0 +1,114 @@
+{
+    "entries": {
+        "read": {
+            "subjects": {
+                "keycloak:iot-manager-user": {
+                    "type": "type"
+                },
+                "keycloak:superadmin": {
+                    "type": "type"
+                }
+            },
+            "resources": {
+                "thing:/": {
+                    "grant": [
+                        "READ"
+                    ],
+                    "revoke": []
+                }
+            }
+        },
+        "superadminWrite": {
+            "subjects": {
+                "keycloak:superadmin": {
+                    "type": "type"
+                }
+            },
+            "resources": {
+                "thing:/": {
+                    "grant": [
+                        "WRITE"
+                    ],
+                    "revoke": []
+                }
+            }
+        },
+        "write": {
+            "subjects": {
+                "keycloak:iot-manager-user": {
+                    "type": "type"
+                },
+                "keycloak:superadmin": {
+                    "type": "type"
+                }
+            },
+            "resources": {
+                "thing:/attributes/properties/name": {
+                    "grant": [
+                        "WRITE"
+                    ],
+                    "revoke": []
+                },
+                "thing:/attributes/properties/deviceType": {
+                    "grant": [
+                        "WRITE"
+                    ],
+                    "revoke": []
+                },
+                "thing:/attributes/properties/description": {
+                    "grant": [
+                        "WRITE"
+                    ],
+                    "revoke": []
+                },
+                "thing:/attributes/properties/tags": {
+                    "grant": [
+                        "WRITE"
+                    ],
+                    "revoke": []
+                },
+                "thing:/attributes/properties/references": {
+                    "grant": [
+                        "WRITE"
+                    ],
+                    "revoke": []
+                }
+            }
+        },
+        "command": {
+            "subjects": {
+                "keycloak:iot-manager-user": {
+                    "type": "type"
+                },
+                "keycloak:superadmin": {
+                    "type": "type"
+                }
+            },
+            "resources": {
+                "message:/": {
+                    "grant": [
+                        "READ",
+                        "WRITE"
+                    ],
+                    "revoke": []
+                }
+            }
+        },
+        "policy": {
+            "subjects": {
+                "keycloak:superadmin": {
+                    "type": "type"
+                }
+            },
+            "resources": {
+                "policy:/": {
+                    "grant": [
+                        "READ",
+                        "WRITE"
+                    ],
+                    "revoke": []
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+		<IsTestProject>true</IsTestProject>
+		<ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<ParallelizeTestCollections>false</ParallelizeTestCollections>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Content Include="appsettings.Development.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+		<Content Include="appsettings.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+		<Content Include="appsettings.Docker.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="DAE.Authentication.Client.Resource" />
+		<PackageReference Include="DAE.Authentication.Client.User" />
+		<PackageReference Include="DAE.Authentication.Client.UserManager" />
+		<PackageReference Include="Ardalis.GuardClauses" />
+		<PackageReference Include="DAE.IoT.Ditto.Client" />
+		<PackageReference Include="DAE.IoT.InfluxDB.Client" />
+		<PackageReference Include="DAE.IoT.Manager.Client" />
+		<PackageReference Include="DAE.IoT.Simulator.Client" />
+		<PackageReference Include="FluentAssertions" />
+		<PackageReference Include="Xunit.DependencyInjection" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" />
+		<PackageReference Include="xunit" />
+		<PackageReference Include="xunit.runner.visualstudio">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="coverlet.collector">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<ProjectReference Include="../../../R2UT.IoT.Ingestor/src/app/R2UT.IoT.Ingestor.csproj" />
+		<ProjectReference Include="../../../resources-queue/tests/R2U.IoT.ResourcesQueue.Tests/R2U.IoT.ResourcesQueue.Tests.csproj" />
+		<Using Include="Xunit" />
+	</ItemGroup>
+
+</Project>

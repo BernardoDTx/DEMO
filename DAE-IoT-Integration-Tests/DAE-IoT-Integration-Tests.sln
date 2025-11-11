@@ -1,0 +1,87 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F1DFA307-49A2-4AA5-B864-0B3E8BF3BAAA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAE.IoT.Integration.Tests", "tests\DAE.IoT.Integration.Tests\DAE.IoT.Integration.Tests.csproj", "{AE85DE25-02BF-4C63-9230-2A84DCC0B0AF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{184DAD44-0D26-42C9-8E41-A7DF961CF93B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "clients", "clients", "{6C4D0428-70B5-4B7C-85C8-F64839CED4C4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAE.IoT.Simulator.Client", "src\clients\DAE.IoT.Simulator.Client\DAE.IoT.Simulator.Client.csproj", "{629F489A-74BB-4FD1-8E75-B92066DA05FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAE.IoT.InfluxDB.Client", "src\clients\DAE.IoT.InfluxDB.Client\DAE.IoT.InfluxDB.Client.csproj", "{AEEFFD76-958A-4A5D-A318-D0521B667D47}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAE.IoT.Ditto.Client", "src\clients\DAE.IoT.Ditto.Client\DAE.IoT.Ditto.Client.csproj", "{63DD6631-EE0D-4098-BC49-CF803550679D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R2U.IoT.ResourcesQueue", "..\resources-queue\src\R2U.IoT.ResourcesQueue\R2U.IoT.ResourcesQueue.csproj", "{02455152-01C2-4B20-A6F6-99159A18E85B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAE.IoT.Manager.Client", "src\clients\DAE.IoT.Manager.Client\DAE.IoT.Manager.Client.csproj", "{2C8EA9AA-E661-4B82-8FF1-CAF646D5F339}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R2UT.IoT.Ingestor", "..\R2UT.IoT.Ingestor\src\app\R2UT.IoT.Ingestor.csproj", "{F9D83515-F212-495E-920B-CEADDA3479C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R2UT.SparkplugNet", "..\R2UT.IoT.Ingestor\src\packages\R2UT.SparkplugNet\R2UT.SparkplugNet.csproj", "{3F0236A8-B2FB-7F6A-FDEF-71936DAE9FDF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R2U.IoT.ResourcesQueue.Tests", "..\resources-queue\tests\R2U.IoT.ResourcesQueue.Tests\R2U.IoT.ResourcesQueue.Tests.csproj", "{71E7561A-5938-5EC8-8725-0EC13A9B57DC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AE85DE25-02BF-4C63-9230-2A84DCC0B0AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE85DE25-02BF-4C63-9230-2A84DCC0B0AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE85DE25-02BF-4C63-9230-2A84DCC0B0AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE85DE25-02BF-4C63-9230-2A84DCC0B0AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{629F489A-74BB-4FD1-8E75-B92066DA05FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{629F489A-74BB-4FD1-8E75-B92066DA05FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{629F489A-74BB-4FD1-8E75-B92066DA05FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{629F489A-74BB-4FD1-8E75-B92066DA05FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEEFFD76-958A-4A5D-A318-D0521B667D47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEEFFD76-958A-4A5D-A318-D0521B667D47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEEFFD76-958A-4A5D-A318-D0521B667D47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEEFFD76-958A-4A5D-A318-D0521B667D47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63DD6631-EE0D-4098-BC49-CF803550679D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63DD6631-EE0D-4098-BC49-CF803550679D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63DD6631-EE0D-4098-BC49-CF803550679D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63DD6631-EE0D-4098-BC49-CF803550679D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02455152-01C2-4B20-A6F6-99159A18E85B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02455152-01C2-4B20-A6F6-99159A18E85B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02455152-01C2-4B20-A6F6-99159A18E85B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02455152-01C2-4B20-A6F6-99159A18E85B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C8EA9AA-E661-4B82-8FF1-CAF646D5F339}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C8EA9AA-E661-4B82-8FF1-CAF646D5F339}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C8EA9AA-E661-4B82-8FF1-CAF646D5F339}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C8EA9AA-E661-4B82-8FF1-CAF646D5F339}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9D83515-F212-495E-920B-CEADDA3479C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9D83515-F212-495E-920B-CEADDA3479C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9D83515-F212-495E-920B-CEADDA3479C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9D83515-F212-495E-920B-CEADDA3479C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F0236A8-B2FB-7F6A-FDEF-71936DAE9FDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F0236A8-B2FB-7F6A-FDEF-71936DAE9FDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F0236A8-B2FB-7F6A-FDEF-71936DAE9FDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F0236A8-B2FB-7F6A-FDEF-71936DAE9FDF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71E7561A-5938-5EC8-8725-0EC13A9B57DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71E7561A-5938-5EC8-8725-0EC13A9B57DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71E7561A-5938-5EC8-8725-0EC13A9B57DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71E7561A-5938-5EC8-8725-0EC13A9B57DC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{AE85DE25-02BF-4C63-9230-2A84DCC0B0AF} = {F1DFA307-49A2-4AA5-B864-0B3E8BF3BAAA}
+		{6C4D0428-70B5-4B7C-85C8-F64839CED4C4} = {184DAD44-0D26-42C9-8E41-A7DF961CF93B}
+		{629F489A-74BB-4FD1-8E75-B92066DA05FD} = {6C4D0428-70B5-4B7C-85C8-F64839CED4C4}
+		{AEEFFD76-958A-4A5D-A318-D0521B667D47} = {6C4D0428-70B5-4B7C-85C8-F64839CED4C4}
+		{63DD6631-EE0D-4098-BC49-CF803550679D} = {6C4D0428-70B5-4B7C-85C8-F64839CED4C4}
+		{2C8EA9AA-E661-4B82-8FF1-CAF646D5F339} = {6C4D0428-70B5-4B7C-85C8-F64839CED4C4}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5BE52269-D3FC-48DA-990E-0019087B8C23}
+	EndGlobalSection
+EndGlobal

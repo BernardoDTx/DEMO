@@ -1,0 +1,39 @@
+{
+  "name": "ui",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@eclipse-ditto/ditto-javascript-client-node": "^3.5.0",
+    "@influxdata/influxdb-client": "^1.33.2",
+    "@nivo/core": "^0.87.0",
+    "@nivo/line": "^0.87.0",
+    "@rjsf/core": "^5.18.6",
+    "@rjsf/utils": "^5.18.6",
+    "@rjsf/validator-ajv8": "^5.18.6",
+    "ace-builds": "^1.35.4",
+    "next": "^14.2.25",
+    "next-auth": "^4.24.7",
+    "react": "^18",
+    "react-ace": "^12.0.0",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.4",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "ws": "^8.18.0"
+  }
+}

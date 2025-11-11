@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{46D68D5B-9D80-4B15-A0C1-D901303403E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R2UT.IoT.Ingestor", "src\app\R2UT.IoT.Ingestor.csproj", "{3FD5E971-DEB6-4C0D-F667-50E912AADFCB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "packages", "packages", "{5F4AA2B0-46F3-4B1F-AA56-E7BFFED7A5D1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "R2UT.SparkplugNet", "R2UT.SparkplugNet", "{3A7AD82B-AC5E-4AC0-81DE-AC54B1B12D92}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "R2UT.SparkplugNet", "src\packages\R2UT.SparkplugNet\R2UT.SparkplugNet.csproj", "{2D2D0217-E2A8-83FA-52BC-F88D79C9ACE3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "deploy", "deploy", "{6DEC682D-5F0D-1973-951C-0B9630672490}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApplyMigrations", "deploy\ApplyMigrations\ApplyMigrations.csproj", "{9061D1B6-6739-4B23-9102-74F33E53340E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3FD5E971-DEB6-4C0D-F667-50E912AADFCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3FD5E971-DEB6-4C0D-F667-50E912AADFCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3FD5E971-DEB6-4C0D-F667-50E912AADFCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3FD5E971-DEB6-4C0D-F667-50E912AADFCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D2D0217-E2A8-83FA-52BC-F88D79C9ACE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D2D0217-E2A8-83FA-52BC-F88D79C9ACE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D2D0217-E2A8-83FA-52BC-F88D79C9ACE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D2D0217-E2A8-83FA-52BC-F88D79C9ACE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9061D1B6-6739-4B23-9102-74F33E53340E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9061D1B6-6739-4B23-9102-74F33E53340E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9061D1B6-6739-4B23-9102-74F33E53340E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9061D1B6-6739-4B23-9102-74F33E53340E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{46D68D5B-9D80-4B15-A0C1-D901303403E0} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{3FD5E971-DEB6-4C0D-F667-50E912AADFCB} = {46D68D5B-9D80-4B15-A0C1-D901303403E0}
+		{5F4AA2B0-46F3-4B1F-AA56-E7BFFED7A5D1} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{3A7AD82B-AC5E-4AC0-81DE-AC54B1B12D92} = {5F4AA2B0-46F3-4B1F-AA56-E7BFFED7A5D1}
+		{2D2D0217-E2A8-83FA-52BC-F88D79C9ACE3} = {3A7AD82B-AC5E-4AC0-81DE-AC54B1B12D92}
+		{9061D1B6-6739-4B23-9102-74F33E53340E} = {6DEC682D-5F0D-1973-951C-0B9630672490}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {24299716-E382-45C6-9238-670E8BAB0729}
+	EndGlobalSection
+EndGlobal

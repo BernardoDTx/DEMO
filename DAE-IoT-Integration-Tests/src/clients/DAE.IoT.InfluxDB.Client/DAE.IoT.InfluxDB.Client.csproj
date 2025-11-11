@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>true</IsPackable>
+		<PackageIconUrl>http://192.168.177.61/Packages/dtx.png</PackageIconUrl>
+		<Authors>DAE Group</Authors>
+		<Company>DTx</Company>
+		<Owners>DTx</Owners>
+		<Description>This package contains the client calls for InfluxDB</Description>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="DTx.Base.Domain" Version="1.156.0" />
+		<PackageReference Include="InfluxDB.Client" Version="4.18.0" />
+	</ItemGroup>
+</Project>

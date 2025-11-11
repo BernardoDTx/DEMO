@@ -1,0 +1,474 @@
+x-common-build-args: &common-build-args
+  APP_VERSION: ${APP_VERSION}
+  NUGET_REPOSITORY: ${NUGET_REPOSITORY}
+  NUGET_REPOSITORY_NAME: ${NUGET_REPOSITORY_NAME}
+  NUGET_USERNAME: ${NUGET_USERNAME}
+  NUGET_PASSWORD: ${NUGET_PASSWORD}
+
+x-common-ditto-environment: &common-ditto-environment
+  TZ: Europe/Lisbon
+  BIND_HOSTNAME: 0.0.0.0
+  JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError -XX:+UseContainerSupport -XX:+UseStringDeduplication -Xss512k -XX:MaxRAMPercentage=50 -XX:+UseG1GC -XX:MaxGCPauseMillis=150 -Dpekko.coordinated-shutdown.exit-jvm=on -Dpekko.cluster.shutdown-after-unsuccessful-join-seed-nodes=180s -Dpekko.cluster.failure-detector.threshold=15.0 -Dpekko.cluster.failure-detector.expected-response-after=10s -Dpekko.cluster.failure-detector.acceptable-heartbeat-pause=20s -Dpekko.cluster.downing-provider-class=
+  MONGO_DB_HOSTNAME: mongodb
+
+x-keycloak-environment: &keycloak-environment
+  API_URL_KEYCLOAK: ${API_URL_KEYCLOAK}
+  KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID}
+  KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET}
+
+x-common-ditto-settings: &common-ditto-settings
+  environment:
+    <<: *common-ditto-environment
+  networks:
+    default:
+      aliases:
+        - ditto-cluster
+  healthcheck:
+    test: curl --fail `hostname`:7626/alive || exit 1
+    interval: 30s
+    timeout: 15s
+    retries: 4
+    start_period: 120s
+  logging:
+    options:
+      max-size: 50m
+  
+services:
+  mongodb:
+    image: docker.io/mongo:6.0
+    deploy:
+      resources:
+        limits:
+          memory: 1024m
+    networks:
+      default:
+        aliases:
+          - mongodb
+    command: mongod --storageEngine wiredTiger --noscripting
+    user: mongodb
+    ports:
+      - 27017:27017
+    environment:
+       TZ: Europe/Berlin
+    logging:
+      options:
+        max-size: 50m
+
+  ingestor-update-db:
+    image: r2ut-iot-ingestor-update-db
+    build:
+      context: .
+      dockerfile: ./R2UT.IoT.Ingestor/Dockerfile
+      target: ingestor-update-db
+      args: *common-build-args
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+    depends_on:
+      postgresql:
+        condition: service_healthy    
+
+  postgresql:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=dae
+      - POSTGRES_DB=postgresql 
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready", "-d", "postgresql"]
+      interval: 30s
+      timeout: 60s
+      start_period: 20s
+
+  policies:
+    image: dae-iot-policies
+    <<: *common-ditto-settings
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: policies
+    deploy:
+      resources:
+        limits:
+          memory: 1024m
+    ports:
+      - "8085:8080"
+        
+  things:
+    image: dae-iot-things
+    <<: *common-ditto-settings
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: things    
+    deploy:
+      resources:
+        limits:
+          memory: 4096m
+    ports:
+      - "8082:8080"
+    depends_on:
+      - policies
+        
+  things-search:
+    image: dae-iot-things-search
+    <<: *common-ditto-settings
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: things-search
+    ports:
+      - "8083:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 4096m
+    depends_on:
+      - policies
+        
+  connectivity:
+    image: dae-iot-connectivity
+    <<: *common-ditto-settings
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: connectivity
+    deploy:
+      resources:
+        limits:
+          memory: 2048m
+    ports:
+      - "8084:8080"
+    depends_on:
+      - policies
+    environment:
+      <<: *common-ditto-environment
+      CONNECTIVITY_MESSAGE_MAPPING_JS_COMMON_JS_MODULE_PATH: /opt/commonjs-modules/
+      CONNECTIVITY_MESSAGE_MAPPING_JS_MAX_STACK_DEPTH: 100
+      CONNECTIVITY_HTTP_OAUTH2_ENFORCE_HTTPS: false
+        
+  gateway:
+    image: dae-iot-gateway
+    <<: *common-ditto-settings
+    container_name: gateway
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: gateway
+    deploy:
+      resources:
+        limits:
+          memory: 2048m
+    depends_on:
+      - policies
+      - connectivity
+    ports:
+      - "8081:8080"
+    environment:
+      - TZ=Europe/Lisbon
+      - BIND_HOSTNAME=0.0.0.0
+      - ENABLE_PRE_AUTHENTICATION=true
+      - JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError -XX:+UseContainerSupport -XX:+UseStringDeduplication -Xss512k -XX:MaxRAMPercentage=50 -XX:+UseG1GC -XX:MaxGCPauseMillis=150 -Dditto.protocol.blocklist.0=authorization -Dpekko.http.server.parsing.max-header-value-length=16k -Dpekko.coordinated-shutdown.exit-jvm=on -Dpekko.cluster.shutdown-after-unsuccessful-join-seed-nodes=180s -Dpekko.cluster.failure-detector.threshold=15.0 -Dpekko.cluster.failure-detector.expected-response-after=10s -Dpekko.cluster.failure-detector.acceptable-heartbeat-pause=20s -Dpekko.cluster.downing-provider-class=
+      - ENABLE_CORS=true
+    volumes:
+      - ./configurations/gateway-extension.conf:/opt/ditto/gateway-extension.conf
+
+  dae-iot-ui:
+    image: dae-iot-ui
+    container_name: r2u-iot-dae-iot-ui
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXTAUTH_URL=${NEXTAUTH_URL}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - DITTO_GATEWAY_URL=${DITTO_GATEWAY_URL}
+      - INFLUX_URL=${INFLUX_URL}
+      - INFLUX_TOKEN=${INFLUX_TOKEN}
+      - CLIENT_ID=${UI_CLIENT_ID}
+      - CLIENT_SECRET=${UI_CLIENT_SECRET}
+
+  influxdb:
+    image: influxdb:latest
+    ports:
+      - '8086:8086'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8086/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10  
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=${DOCKER_INFLUXDB_INIT_MODE}
+      - DOCKER_INFLUXDB_INIT_USERNAME=${DOCKER_INFLUXDB_INIT_USERNAME}
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${DOCKER_INFLUXDB_INIT_PASSWORD}
+      - DOCKER_INFLUXDB_INIT_ORG=${DOCKER_INFLUXDB_INIT_ORG}
+      - DOCKER_INFLUXDB_INIT_BUCKET=${DOCKER_INFLUXDB_INIT_BUCKET}
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUX_TOKEN}
+
+  seed-influxdb-tasks:
+    image: seed-influxdb-tasks
+    build:
+      context: .
+      dockerfile: ./Influxdb/Tasks/Dockerfile
+      target: final
+      args: *common-build-args
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+    depends_on:
+      influxdb:
+        condition: service_healthy
+
+  dae-iot-simulators-1: 
+    &simulators-base
+    image: ${DOCKER_DOMAIN_REPOSITORY}/dae-iot-simulator-test-devices:latest
+    ports:
+      - "8000:1880"
+    environment:
+      - GROUP_NAME=dst:studentsresidence:room1
+    depends_on:
+      mqtt:
+        condition: service_started
+  
+  dae-iot-simulators-2:
+    <<: *simulators-base
+    ports:
+      - "8001:1880"
+    environment:
+      - GROUP_NAME=dst:studentsresidence:room2
+  
+  dae-iot-simulators-3:
+    <<: *simulators-base
+    ports:
+      - "8002:1880"
+    environment:
+      - GROUP_NAME=dst:teachersresidence:room1
+  
+  dae-iot-simulators-4:
+    <<: *simulators-base
+    ports:
+      - "8003:1880"
+    environment:
+      - GROUP_NAME=dst:teachersresidence:room2
+
+  r2ut-iot-ingestor:
+    image: r2ut-iot-ingestor
+    build:
+      context: .
+      dockerfile: ./R2UT.IoT.Ingestor/Dockerfile
+      target: final
+      args: *common-build-args
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+    depends_on:
+      influxdb:
+        condition: service_started
+      mqtt:
+        condition: service_started
+      ingestor-update-db:
+        condition: service_completed_successfully    
+
+  sparkplug-tests:
+    image: dae-iot-sparkplug-tests
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: sparkplug-tests
+
+  keycloak-tests:
+    image: dae-iot-keycloak-tests
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: keycloak-tests
+
+  ditto-updater: &ditto-updater-base
+    image: dae-iot-ditto-updater
+    build:
+      context: ./updater
+      dockerfile:  Dockerfile
+    environment:
+      <<: *keycloak-environment
+      CONNECTION_QUEUE_URI: ${CONNECTION_QUEUE_URI}
+      CONNECTION_MQTT_URI: ${CONNECTION_MQTT_URI}
+      CONNECTION_MQTT_CA: ${CONNECTION_MQTT_CA}
+
+  ditto-updater-tests:
+    <<: *ditto-updater-base
+    environment:
+      <<: *keycloak-environment
+      CONNECTION_QUEUE_URI: http://resources-queue-test:5000
+      CONNECTION_MQTT_URI: tcp://mqtt:1883
+      CONNECTION_MQTT_CA: 
+      CONNECTION_QUEUE_CLIENT_ID: ${CONNECTION_QUEUE_CLIENT_ID}
+      CONNECTION_QUEUE_CLIENT_SECRET: ${CONNECTION_QUEUE_CLIENT_SECRET}
+      KEYCLOAK_CLIENT_USERNAME: ${KEYCLOAK_CLIENT_USERNAME}
+      KEYCLOAK_CLIENT_PASSWORD: ${KEYCLOAK_CLIENT_PASSWORD}
+    depends_on:
+      mongodb:
+        condition: service_started
+      things:
+        condition: service_healthy
+      things-search:
+        condition: service_healthy
+      gateway:
+        condition: service_healthy
+      connectivity:
+        condition: service_healthy
+      mqtt:
+        condition: service_started
+    
+  update-db-resources-queue:
+    image: dae-iot-resources-queue-update-db
+    container_name: update-db-resources-queue
+    build:
+      context: .
+      target: update-db-resources-queue
+      args: *common-build-args
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+  resources-queue: &resources-queue-base
+    image: dae-iot-resources-queue
+    container_name: r2u-iot-resources-queue
+    build:
+      context: .
+      target: resources-queue-final
+      args: *common-build-args
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+    ports:
+      - 6000:5000
+    depends_on:
+      update-db-resources-queue:
+        condition: service_completed_successfully
+      dae-iot-simulators-1:
+        condition: service_started
+      dae-iot-simulators-2:
+        condition: service_started
+      dae-iot-simulators-3:
+        condition: service_started
+      dae-iot-simulators-4:
+        condition: service_started
+
+  resources-queue-test:
+    <<: *resources-queue-base
+    container_name: r2u-iot-resources-queue-test
+    volumes:
+      - test-results:/src/results
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+      - JobsConfiguration__EnqueueRebirthsJobConfiguration__Enabled=false
+      - JobsConfiguration__ProcessUnresponsiveItemsJobConfig__Enabled=false
+      - JobsConfiguration__ProcessQueueItemsJobConfiguration__Enabled=false
+      - JobsConfiguration__ProcessInconsistentItemsJobConfiguration__Enabled=false
+      - JobsConfiguration__ProcessInconsistentItemsJobConfig__DelayBetweenNodeAndDeviceProcessingInMinutes=0
+      - DittoServiceSettings__BaseUrl=http://gateway:8080
+
+  integration-tests-resources-queue:
+    container_name: integration-tests-resources-queue
+    build:
+      context: .
+      target: resources-queue-integration-tests
+      args: *common-build-args
+    volumes:
+      - test-results:/src/results
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+      - JobsConfiguration__EnqueueRebirthsJobConfiguration__Enabled=false
+      - JobsConfiguration__ProcessUnresponsiveItemsJobConfig__Enabled=false
+      - JobsConfiguration__ProcessQueueItemsJobConfiguration__Enabled=false
+      - JobsConfiguration__ProcessInconsistentItemsJobConfiguration__Enabled=false
+      - JobsConfiguration__ProcessInconsistentItemsJobConfig__DelayBetweenNodeAndDeviceProcessingInMinutes=0
+    depends_on:
+      ditto-updater-tests:
+        condition: service_completed_successfully
+      dae-iot-simulators-1:
+        condition: service_started
+      dae-iot-simulators-2:
+        condition: service_started
+      dae-iot-simulators-3:
+        condition: service_started
+      dae-iot-simulators-4:
+        condition: service_started
+
+  integration-tests:
+    container_name: integration-tests 
+    build:
+      context: .
+      target: integration-tests
+      args: *common-build-args
+    volumes:
+      - test-results:/src/results
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+      - InfluxDBSettings__Token=${INFLUX_TOKEN}
+    depends_on:
+      ditto-updater-tests:
+        condition: service_completed_successfully
+      r2ut-iot-manager:
+        condition: service_started
+      influxdb:
+        condition: service_started
+      mqtt:
+        condition: service_started
+      r2ut-iot-ingestor:
+        condition: service_started
+      dae-iot-simulators-1:
+        condition: service_started
+      dae-iot-simulators-2:
+        condition: service_started
+      dae-iot-simulators-3:
+        condition: service_started
+      dae-iot-simulators-4:
+        condition: service_started
+  
+  mqtt:
+    image: eclipse-mosquitto:latest
+    container_name: mqtt
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./configurations/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  r2ut-iot-manager:
+    image: r2ut-iot-manager
+    container_name: r2ut-iot-manager
+    build:
+      context: .
+      dockerfile: ./R2UT.IoT.Manager/Dockerfile
+      target: final
+      args: *common-build-args
+    networks:
+      default:
+        aliases:
+          - ditto-cluster
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+    ports:
+      - 3001:3000
+
+  publish:
+    build:
+      target: publish
+      args: *common-build-args
+
+  hangfire-update-db:
+    image: ${DOCKER_DOMAIN_REPOSITORY}/hangfire-update-db:latest
+    container_name: hangfire-update-db
+    environment:
+      - ConnectionStrings__HangfireConnection=Host=postgresql;Port=5432;Database=ResourcesQueue;Username=admin;Password=dae
+      - ASPNETCORE_ENVIRONMENT=Docker
+      - TZ=UTC
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+volumes:
+ test-results:
+   external: true

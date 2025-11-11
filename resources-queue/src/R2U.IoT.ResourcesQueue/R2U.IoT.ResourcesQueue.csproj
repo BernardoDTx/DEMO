@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Dae.Vault.Client" />
+		<PackageReference Include="DTx.Base.WebApi" />
+		<PackageReference Include="DAE.IoT.Ditto.Client" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+		<PackageReference Include="LazyCache.AspNetCore" />
+		<PackageReference Include="DAE.Authentication.Client.Resource" />
+		<PackageReference Include="Hangfire.AspNetCore" />
+		<PackageReference Include="Hangfire.PostgreSql" />
+		<PackageReference Include="R2U.Authentication.Common" />
+		<PackageReference Include="System.Net.ServerSentEvents" />
+		<PackageReference Include="DTx.Base.ApplyMigrations"/>
+	</ItemGroup>
+</Project>

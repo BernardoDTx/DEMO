@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+    input {
+        @apply border;
+        @apply border-gray-600;
+        @apply focus:border-gray-500;
+        @apply focus:ring-gray-500;
+        @apply focus:ring-opacity-50;
+        @apply placeholder-gray-500;
+        @apply px-2;
+        @apply py-1; 
+        @apply rounded-md;
+    }
+    
+    input[type="checkbox"] {
+        @apply border-2;
+        @apply border-gray-600;
+        @apply rounded-md;
+        @apply mr-2
+    }
+    
+    label {
+        @apply text-sm;
+        @apply font-bold;
+        @apply block;
+    }
+}
+
+.form-group {
+    @apply block;
+    @apply mb-4;
+}
+
+.form-group .required{
+    @apply text-red-500;
+}
+
+.form-group legend {
+    @apply text-lg;
+    @apply font-bold;
+    @apply mb-2;
+}
+
+.rjsf button {
+    @apply py-2;
+    @apply px-4;
+    @apply bg-blue-500;
+    @apply text-white;
+    @apply rounded-md;
+    @apply font-bold;
+    @apply my-2;    
+}

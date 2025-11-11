@@ -1,0 +1,14 @@
+{
+  // Regex Patterns:
+  //    - Use {Guid} for Guid,
+  //    - Use {int} for int,
+  //    - Use {string} for any path
+  "WebhookSettings": [
+    //{
+    //  "From": "/tenants/{string}/things/{string}",
+    //  "To": "https://apigateway.cogz.online/tenants/{0}/devices/{1}",
+    //  "FromMethod": "DELETE",
+    //  "ToMethod": "PATCH"
+    //}
+  ]
+}

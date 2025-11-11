@@ -1,0 +1,281 @@
+[
+  {
+    "topic": "MyTenant/MyTenant:AssetgroupTest:node1/things/twin/commands/merge",
+    "headers": {
+      "content-type": "application/merge-patch+json",
+      "If-None-Match": "*"
+    },
+    "path": "/",
+    "value": {
+      "thingId": "MyTenant:MyTenant:AssetgroupTest:node1",
+      "policyId": "devices:global",
+      "attributes": {
+        "properties": {
+          "name": "Node1",
+          "deviceType": "node",
+          "description": "Description",
+          "tags": [],
+          "groups": [],
+          "metricNames": [],
+          "metricsCount": 0
+        },
+        "resource": {
+          "id": "24c8a0a2f8b018f251fb57ce4004567b",
+          "type": "device"
+        },
+        "protocol": {
+          "type": "sparkplug",
+          "deviceType": "node",
+          "group": "MyTenant:AssetgroupTest",
+          "node": "node1"
+        },
+        "referenceKeys": [
+          "node",
+          "parentId"
+        ],
+        "references": {
+          "group": "MyTenant:AssetgroupTest",
+          "parentId": "MyTenant:AssetgroupTest"
+        },
+        "healthStatus": {
+          "healthy": true
+        }
+      }
+    }
+  },
+  {
+    "topic": "MyTenant/MyTenant:AssetgroupTest:node1/things/twin/commands/merge",
+    "headers": {
+      "content-type": "application/merge-patch+json"
+    },
+    "path": "/features/metrics",
+    "value": {
+      "properties": {
+        "seq": {
+          "name": "seq",
+          "value": 123,
+          "timestamp": 1694790843000
+        },
+        "connectionStatus": {
+          "name": "connectionStatus",
+          "value": {
+            "lastMetricAt": {
+              "name": "lastMetricAt",
+              "timestamp": 1694790843000
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "topic": "MyTenant/MyTenant:AssetgroupTest:node1:Dev1/things/twin/commands/merge",
+    "headers": {
+      "content-type": "application/merge-patch+json",
+      "If-None-Match": "*"
+    },
+    "path": "/",
+    "value": {
+      "thingId": "MyTenant:MyTenant:AssetgroupTest:node1:Dev1",
+      "policyId": "devices:global",
+      "attributes": {
+        "properties": {
+          "name": "Dev1",
+          "deviceType": "device",
+          "description": "Description",
+          "tags": [],
+          "groups": [],
+          "metricNames": [ "Meeting room switch", "Room temperature", "Light Dimming", "Temperature", "Wind Force", "Brightness", "GPS Date & Time synchronized" ],
+          "metricsCount": 7
+        },
+        "resource": {
+          "id": "459ba91e651120896dc63941f8862ba3",
+          "type": "device"
+        },
+        "protocol": {
+          "type": "sparkplug",
+          "deviceType": "device",
+          "group": "MyTenant:AssetgroupTest",
+          "node": "node1",
+          "device": "Dev1"
+        },
+        "referenceKeys": [
+          "device"
+        ],
+        "references": {
+          "group": "MyTenant:AssetgroupTest",
+          "node": "MyTenant:MyTenant:AssetgroupTest:node1",
+          "parentId": "MyTenant:MyTenant:AssetgroupTest:node1"
+        },
+        "healthStatus": {
+          "healthy": true
+        }
+      }
+    }
+  },
+  {
+    "topic": "MyTenant/MyTenant:AssetgroupTest:node1:Dev1/things/twin/commands/merge",
+    "headers": {
+      "content-type": "application/merge-patch+json"
+    },
+    "path": "/features/metrics",
+    "value": {
+      "properties": {
+        "11": {
+          "name": "Meeting room switch",
+          "value": false,
+          "valuetype": "Boolean",
+          "alias": 11,
+          "timestamp": 1694790843000,
+          "isCommand": true,
+          "commands": {
+            "set": {
+              "protocol": {
+                "path": "Meeting room switch",
+                "datatype": "Boolean"
+              },
+              "name": "Set",
+              "argumentSchema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "title": "Value",
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "12": {
+          "name": "Room temperature",
+          "value": 20.110000610351562,
+          "valuetype": "Float",
+          "alias": 12,
+          "timestamp": 1694790843000,
+          "isCommand": false
+        },
+        "13": {
+          "name": "Light Dimming",
+          "value": null,
+          "valuetype": "Float",
+          "alias": 13,
+          "timestamp": 1694790843000,
+          "isCommand": true,
+          "commands": {
+            "set": {
+              "protocol": {
+                "path": "Light Dimming",
+                "datatype": "Float"
+              },
+              "name": "Set",
+              "argumentSchema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "title": "Value",
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "14": {
+          "name": "Temperature",
+          "value": 20.100000381469727,
+          "valuetype": "Float",
+          "alias": 14,
+          "timestamp": 1694790843000,
+          "isCommand": false
+        },
+        "15": {
+          "name": "Wind Force",
+          "value": 35,
+          "valuetype": "Float",
+          "alias": 15,
+          "timestamp": 1694790843000,
+          "isCommand": false
+        },
+        "16": {
+          "name": "Brightness",
+          "value": 112,
+          "valuetype": "Float",
+          "alias": 16,
+          "timestamp": 1694790843000,
+          "isCommand": true,
+          "extendedProps": {
+            "unit_quantity": {
+              "value": "voltage",
+              "type": "String"
+            }
+          },
+          "commands": {
+            "set": {
+              "protocol": {
+                "path": "Brightness",
+                "datatype": "Float"
+              },
+              "name": "Set",
+              "argumentSchema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "title": "Value",
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "17": {
+          "name": "GPS Date & Time synchronized",
+          "value": false,
+          "valuetype": "Boolean",
+          "alias": 17,
+          "timestamp": 1694790843000,
+          "isCommand": false
+        },
+        "Device Control": {
+          "name": "Device Control",
+          "value": {
+            "Rebirth": {
+              "name": "Rebirth",
+              "value": false,
+              "valuetype": "Boolean",
+              "timestamp": 1694790843000,
+              "commands": {
+                "set": {
+                  "protocol": {
+                    "path": "Device Control/Rebirth",
+                    "datatype": "Boolean"
+                  },
+                  "name": "Set",
+                  "argumentSchema": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "title": "Value",
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "connectionStatus": {
+          "name": "connectionStatus",
+          "value": {
+            "lastMetricAt": {
+              "name": "lastMetricAt",
+              "timestamp": 1694790843000
+            }
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,90 @@
+{
+    "name": "R2U Keycloak HTTP webhook",
+    "connectionType": "http-push",
+    "connectionStatus": "open",
+    "uri": "{{uri}}",
+    "sources": [],
+    "targets": [
+      {
+        "address": "POST:/resources/keycloak",
+        "topics": [
+          "_/_/things/twin/events?filter=and(eq(resource:path,'/'),ne(topic:action,'deleted'))"
+        ],
+        "authorizationContext": [
+          "keycloak:superadmin"
+        ],
+        "headerMapping": {
+          "content-type": "application/json"
+        },
+        "payloadMapping": [
+          "upsertInKeycloak"
+        ]
+      },
+      {
+        "address": "POST:/resources/consistency/{{ '{{ thing:id }}' }}",
+        "topics": [
+          "_/_/things/twin/events?filter=and(exists(features/metrics/properties/connectionStatus),eq(attributes/protocol/deviceType,'device'))&extraFields=features/metrics/properties/connectionStatus,attributes/protocol/deviceType"
+        ],
+        "authorizationContext": [
+          "keycloak:superadmin"
+        ],
+        "headerMapping": {
+          "content-type": "application/json"
+        },
+        "payloadMapping": [
+          "consistencyUpsert"
+        ]
+      },
+      {
+        "address": "DELETE:/resources/keycloak/{{ '{{ thing:id }}' }}",
+        "topics": [
+          "_/_/things/twin/events?filter=eq(topic:action,'deleted')"
+        ],
+        "authorizationContext": [
+          "keycloak:superadmin"
+        ],
+        "headerMapping": {
+          "content-type": "application/json"
+        },
+        "payloadMapping": [
+          "deleteInKeycloak"
+        ]
+      }
+    ],
+    "clientCount": 1,
+    "failoverEnabled": true,
+    "validateCertificates": true,
+    "processorPoolSize": 1,
+    "specificConfig": {
+      "parallelism": "1"
+    },
+    "mappingDefinitions": {
+      "upsertInKeycloak": {
+        "mappingEngine": "JavaScript",
+        "options": {
+          "outgoingScript": "const { upsertInKeycloak } = require('r2u-keycloak'); mapFromDittoProtocolMsg = upsertInKeycloak"
+        }
+      },
+      "consistencyUpsert": {
+        "mappingEngine": "JavaScript",
+        "options": {
+          "outgoingScript": "const { consistencyUpsert } = require('r2u-keycloak'); mapFromDittoProtocolMsg = consistencyUpsert"
+        }
+      },
+      "deleteInKeycloak": {
+        "mappingEngine": "JavaScript",
+        "options": {
+          "outgoingScript": "const { deleteInKeycloak } = require('r2u-keycloak'); mapFromDittoProtocolMsg = deleteInKeycloak"
+        }
+      }
+    },
+    "credentials": {
+      "type": "oauth-client-credentials",
+      "tokenEndpoint": "{{tokenEndpoint}}",
+      "clientId": "{{clientId}}",
+      "clientSecret": "{{clientSecret}}",
+      "requestedScopes": "openid",
+      "audience": null
+    },
+    "tags": []
+  }
