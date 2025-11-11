@@ -1,9 +1,0 @@
-{
-    "targets": {
-        "rhino": "1.7.14" // the version used by Ditto
-    },
-    "presets": [
-        "@babel/preset-env",
-        "@babel/preset-typescript"
-    ]
-}
